@@ -1,0 +1,17 @@
+[project]
+name = "k8s-quantity-check"
+version = "0.1.0"
+description = "Check saved Kubernetes quantity strings for canonical form and unit traps."
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["kubernetes", "quantity", "memory", "cpu", "units", "manifest", "offline"]
+
+[project.scripts]
+k8s-quantity-check = "k8s_quantity_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/k8s-quantity-check"
+Issues = "https://github.com/bde-labs/k8s-quantity-check/issues"
+
+[tool.setuptools]
+packages = ["k8s_quantity_check"]
