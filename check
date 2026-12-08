@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t .
+if find . -name .git -prune -o \( -name __pycache__ -o -type l \) -print | grep -q .; then
+    exit 1
+fi
+python3 -B - <<'PY'
+from pathlib import Path
+def validate(directory):
+    for path in directory.iterdir():
+        if path.name == '.git':
+            continue
+        if path.is_dir():
+            validate(path)
+        elif path.is_file():
+            data = path.read_bytes()
+            if b'\0' in data:
+                raise SystemExit(1)
+            data.decode('utf-8')
+
+validate(Path('.'))
+PY
