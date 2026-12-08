@@ -1,0 +1,5 @@
+memory=0.1Gi
+memory=128M
+memory=128Mi
+memory=128m
+cpu=1ki
